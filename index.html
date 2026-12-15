@@ -1,0 +1,268 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<!-- ============================================================
+     SECTION 1: PAGE SETUP
+     Connects the HTML, CSS, and JavaScript files
+============================================================ -->
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vibe | Profile Studio</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ============================================================
+         SECTION 2: SIDEBAR
+         Displays the logo, navigation, and developer information
+    ============================================================ -->
+    <aside class="sidebar">
+      <!-- App logo -->
+      <div class="brand">
+        <span class="brand-icon">✦</span>
+        vibe<span class="brand-dot">.</span>
+      </div>
+      <div class="side-label">YOUR STUDIO</div>
+      <!-- Navigation links -->
+      <nav aria-label="Studio navigation">
+        <a href="#profile" class="nav-item active">
+          ◉ <span>Profile Builder</span>
+        </a>
+        <a href="#generator" class="nav-item">
+          ✧ <span>Username Lab</span>
+        </a>
+        <a href="#cleaner" class="nav-item">
+          ⌁ <span>Text Cleaner</span>
+        </a>
+        <a href="#history" class="nav-item">
+          ▤ <span>Saved Handles</span>
+        </a>
+      </nav>
+      <!-- Developer information -->
+      <div class="side-note">
+        <span>⚡ DEVELOPER MODE</span>
+        <p>Built with JavaScript strings, functions, arrays, loops, and conditionals.</p>
+      </div>
+    </aside>
+    <!-- ============================================================
+         SECTION 3: MAIN PAGE HEADER
+         Displays the workspace title and introduction
+    ============================================================ -->
+    <main>
+      <header class="topbar">
+        <span class="crumb">
+          Workspace <span>/</span> Profile Studio
+        </span>
+        <span class="status">
+          <i></i> All systems ready
+        </span>
+      </header>
+      <div class="content">
+        <!-- Page title -->
+        <div class="eyebrow">✦ YOUR CREATIVE SPACE</div>
+        <h1>Make your <em>mark.</em></h1>
+        <p class="subtitle">Create your profile, discover your perfect handle, and make your digital identity yours.</p>
+        <!-- ============================================================
+             SECTION 4: WORKSPACE
+             Contains the user controls and live profile preview
+        ============================================================ -->
+        <div class="workspace">
+          <div class="controls">
+            <!-- ============================================================
+                 SECTION 5: PROFILE BUILDER
+                 Users enter their first name, last name, and biography
+            ============================================================ -->
+            <section class="panel" id="profile">
+              <div class="section-heading">
+                <div>
+                  <span class="step">01</span>
+                  <h2>The basics</h2>
+                </div>
+                <span class="tag">PROFILE</span>
+              </div>
+              <!-- First and last name inputs -->
+              <div class="field-row">
+                <label>
+                  First name
+                  <input id="firstName" maxlength="40" value="Jordan" autocomplete="given-name" />
+                </label>
+                <label>
+                  Last name
+                  <input id="lastName" maxlength="40" value="Williams" autocomplete="family-name" />
+                </label>
+              </div>
+              <!-- Biography input -->
+              <label>
+                About you <span class="hint">(max 100 characters)</span>
+                <textarea id="bio" maxlength="100" rows="3">Basketball, good music & good vibes 🏀</textarea>
+              </label>
+              <!-- Biography character counter -->
+              <div class="counter">
+                <span id="bioCount">0 / 100</span>
+              </div>
+              <!-- Build profile button -->
+              <button class="primary" id="buildProfile">
+                ✦ Generate my profile
+                <span>→</span>
+              </button>
+            </section>
+            <!-- ============================================================
+                 SECTION 6: USERNAME GENERATOR
+                 Users choose a style and generate a username
+            ============================================================ -->
+            <section class="panel" id="generator">
+              <div class="section-heading">
+                <div>
+                  <span class="step">02</span>
+                  <h2>Username lab</h2>
+                </div>
+                <span class="tag">STRINGS</span>
+              </div>
+              <p class="section-description">Choose a style. Vibe uses string operations to make a handle from your name.</p>
+              <!-- Username style buttons -->
+              <div class="styles" role="group" aria-label="Username style">
+                <button class="style-option selected" data-style="classic" aria-pressed="true">
+                  <strong>✦ Classic</strong>
+                  <small>First 3 + last 3</small>
+                </button>
+                <button class="style-option" data-style="mirror" aria-pressed="false">
+                  <strong>⇄ Mirror</strong>
+                  <small>Reverse + original</small>
+                </button>
+                <button class="style-option" data-style="initials" aria-pressed="false">
+                  <strong>◎ Initials</strong>
+                  <small>First letters + vibe</small>
+                </button>
+              </div>
+              <!-- Generate username button -->
+              <button class="secondary" id="generateHandle">Generate username ↗</button>
+              <!-- Generated username result -->
+              <div class="generated">
+                <span>YOUR NEW HANDLE</span>
+                <div>
+                  <strong id="generatedHandle">@jorwil</strong>
+                  <button id="saveHandle" title="Save this handle">＋ Save</button>
+                </div>
+                <small id="handleMessage">Ready to make it yours.</small>
+              </div>
+            </section>
+            <!-- ============================================================
+                 SECTION 7: TEXT CLEANER
+                 Users practice removing characters from a string
+            ============================================================ -->
+            <section class="panel" id="cleaner">
+              <div class="section-heading">
+                <div>
+                  <span class="step">03</span>
+                  <h2>Text cleaner</h2>
+                </div>
+                <span class="tag">SLICE()</span>
+              </div>
+              <p class="section-description">Remove the first two and last two characters from a string.</p>
+              <!-- Original text input -->
+              <label>
+                Original text
+                <input id="dirtyText" value="@@Jordan##" />
+              </label>
+              <!-- Clean text button -->
+              <button class="secondary" id="cleanText">Clean text ↗</button>
+              <!-- Cleaned text result -->
+              <div class="clean-output">
+                <span>CLEAN RESULT</span>
+                <strong id="cleanResult">Jordan</strong>
+              </div>
+            </section>
+          </div>
+          <!-- ============================================================
+               SECTION 8: LIVE PROFILE PREVIEW
+               Displays the user's generated profile
+          ============================================================ -->
+          <div class="preview-column">
+            <div class="preview-title">
+              <span>LIVE PREVIEW</span>
+              <span class="live-dot">● Live</span>
+            </div>
+            <section class="profile-card" aria-label="Profile preview">
+              <!-- Profile background image is controlled by CSS -->
+              <div class="cover" id="profileBackground">
+                <span>✦ vibe.</span>
+              </div>
+              <!-- Profile information -->
+              <div class="profile-body">
+                <!-- User profile picture -->
+                <div class="avatar" id="avatar">
+                  <span id="avatarInitials" class="avatar-initials" hidden>JW</span>
+                  <img id="profilePhoto" src="images/jordan.png" alt="Profile picture" />
+                </div>
+                <!-- User name and username -->
+                <span class="profile-badge">✦ CREATOR</span>
+                <h2 id="previewName">Jordan Williams</h2>
+                <p class="handle" id="previewHandle">@jorwil</p>
+                <!-- User biography -->
+                <p class="bio" id="previewBio">Basketball, good music & good vibes 🏀</p>
+                <!-- ============================================================
+                     SECTION 9: PROFILE STATISTICS
+                     Displays username length, initials, and style
+                ============================================================ -->
+                <div class="stats">
+                  <div>
+                    <strong id="charCount">6</strong>
+                    <span>Handle length</span>
+                  </div>
+                  <div>
+                    <strong id="initialsDisplay">JW</strong>
+                    <span>Initials</span>
+                  </div>
+                  <div>
+                    <strong id="styleDisplay">Classic</strong>
+                    <span>Style</span>
+                  </div>
+                </div>
+                <div class="profile-footer">YOUR IDENTITY. YOUR VIBE. ✦</div>
+              </div>
+            </section>
+            <!-- ============================================================
+                 SECTION 10: SAVED USERNAMES
+                 JavaScript adds and removes usernames from this list
+            ============================================================ -->
+            <section class="panel saved-panel" id="history">
+              <div class="section-heading">
+                <div>
+                  <span class="step">04</span>
+                  <h2>Saved handles</h2>
+                </div>
+                <span class="tag" id="savedCount">0 SAVED</span>
+              </div>
+              <!-- Saved usernames appear here -->
+              <ul id="savedList" class="saved-list">
+                <li class="empty">Your saved usernames will appear here.</li>
+              </ul>
+              <!-- Clear all saved usernames -->
+              <button class="text-button" id="clearSaved">Clear saved handles</button>
+            </section>
+            <!-- ============================================================
+                 SECTION 11: AP CSP DEVELOPER TIP
+                 Connects the app to computer science concepts
+            ============================================================ -->
+            <div class="dev-tip">
+              <strong>⌘ AP CSP CONNECTION</strong>
+              <p>Try different inputs. Notice how one procedure uses a list, a loop, and conditionals to generate different usernames.</p>
+            </div>
+          </div>
+        </div>
+        <!-- ============================================================
+             SECTION 12: FOOTER
+             Displays the app name and programming languages
+        ============================================================ -->
+        <footer>
+          VIBE PROFILE STUDIO
+          <span>✦</span>
+          BUILT WITH HTML · CSS · JAVASCRIPT
+        </footer>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
